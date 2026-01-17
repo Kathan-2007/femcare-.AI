@@ -1,0 +1,428 @@
+/* Exercise Recommendations Styles - Pre-trained ML with Cycle Awareness */
+
+.exercise-recommendations-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    max-width: 100%;
+}
+
+/* Cycle Phase Header */
+.cycle-phase-header {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    border: 1px solid #fbcfe8;
+}
+
+.phase-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.phase-emoji {
+    font-size: 2.5rem;
+    min-width: 60px;
+    text-align: center;
+}
+
+.phase-content h2 {
+    margin: 0 0 var(--spacing-1) 0;
+    color: #831843;
+    font-size: var(--font-size-lg);
+}
+
+.phase-note {
+    margin: 0;
+    color: #be185d;
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+}
+
+/* Supportive Message */
+.supportive-message-box {
+    background: linear-gradient(135deg, #fef9e7 0%, #fef3c7 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    border: 1px solid #fcd34d;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.supportive-message-box svg {
+    color: #f59e0b;
+    flex-shrink: 0;
+}
+
+.supportive-message-box p {
+    margin: 0;
+    color: #92400e;
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+/* Calorie Warning */
+.calorie-warning {
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    border: 1px solid #fecaca;
+    display: flex;
+    gap: var(--spacing-3);
+}
+
+.calorie-warning svg {
+    color: #ef4444;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.calorie-warning h4 {
+    margin: 0 0 var(--spacing-1) 0;
+    color: #991b1b;
+    font-size: var(--font-size-sm);
+}
+
+.calorie-warning p {
+    margin: 0;
+    color: #dc2626;
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+}
+
+/* Calorie Balance Info */
+.calorie-balance-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-3);
+}
+
+.balance-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-3);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.balance-card.consumed {
+    border-left: 4px solid #f97316;
+}
+
+.balance-card.potential {
+    border-left: 4px solid #8b5cf6;
+}
+
+.balance-card.net {
+    border-left: 4px solid #06b6d4;
+}
+
+.balance-card .card-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.balance-card.consumed .card-icon {
+    color: #f97316;
+}
+
+.balance-card.potential .card-icon {
+    color: #8b5cf6;
+}
+
+.balance-card.net .card-icon {
+    color: #06b6d4;
+}
+
+.balance-card .card-text h4 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+.balance-card .card-text p {
+    margin: var(--spacing-1) 0 0 0;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* Exercises Section */
+.exercises-section {
+    padding: var(--spacing-4);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.exercises-section h3 {
+    margin: 0 0 var(--spacing-2) 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-lg);
+}
+
+.exercises-subtitle {
+    margin: 0 0 var(--spacing-4) 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Exercises Grid */
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-4);
+}
+
+.exercise-card {
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+}
+
+.exercise-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: #f472b6;
+}
+
+.exercise-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.exercise-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fda4af 0%, #f43f5e 100%);
+    color: white;
+    font-weight: 700;
+    font-size: var(--font-size-sm);
+}
+
+.exercise-emoji {
+    font-size: 1.8rem;
+}
+
+.exercise-content h4 {
+    margin: 0 0 var(--spacing-1) 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+}
+
+.exercise-description {
+    margin: 0 0 var(--spacing-2) 0;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Exercise Metrics */
+.exercise-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2);
+    background: rgba(240, 171, 252, 0.1);
+    border-radius: var(--radius-md);
+}
+
+.metric {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.metric svg {
+    width: 14px;
+    height: 14px;
+}
+
+.intensity-very_light {
+    color: #10b981;
+}
+
+.intensity-light {
+    color: #3b82f6;
+}
+
+.intensity-moderate {
+    color: #f59e0b;
+}
+
+.intensity-intense {
+    color: #ef4444;
+}
+
+/* Benefits and Precautions */
+.exercise-benefits,
+.exercise-precautions {
+    font-size: var(--font-size-xs);
+}
+
+.exercise-benefits h5,
+.exercise-precautions h5 {
+    margin: var(--spacing-2) 0 var(--spacing-1) 0;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.exercise-benefits ul,
+.exercise-precautions ul {
+    margin: 0;
+    padding-left: var(--spacing-3);
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.exercise-benefits li {
+    color: #10b981;
+    margin-bottom: var(--spacing-1);
+}
+
+.exercise-precautions li {
+    color: #8b5cf6;
+    margin-bottom: var(--spacing-1);
+}
+
+/* No Exercises State */
+.no-exercises {
+    text-align: center;
+    padding: var(--spacing-8);
+    color: var(--text-muted);
+}
+
+.no-exercises svg {
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-2);
+}
+
+.no-exercises h4 {
+    color: var(--text-primary);
+    margin: var(--spacing-2) 0;
+}
+
+.no-exercises p {
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+/* Summary Section */
+.exercise-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--spacing-3);
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-3);
+    text-align: center;
+    border: 1px solid #fbcfe8;
+}
+
+.summary-card h4 {
+    margin: 0 0 var(--spacing-1) 0;
+    color: #831843;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.summary-value {
+    margin: 0;
+    color: #be185d;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+/* Final Message */
+.final-message {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4);
+    border: 1px solid #fcd34d;
+    text-align: center;
+}
+
+.final-message p {
+    margin: 0;
+    color: #78350f;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calorie-balance-info {
+        grid-template-columns: 1fr;
+    }
+
+    .exercises-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-card {
+        padding: var(--spacing-3);
+    }
+
+    .phase-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .phase-emoji {
+        min-width: auto;
+    }
+
+    .exercise-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-metrics {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .exercise-recommendations-container {
+        gap: var(--spacing-4);
+    }
+
+    .exercise-card {
+        padding: var(--spacing-2);
+    }
+
+    .exercise-benefits,
+    .exercise-precautions {
+        display: none;
+    }
+
+    .exercise-metrics {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}

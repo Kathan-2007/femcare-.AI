@@ -1,0 +1,408 @@
+/**
+ * Activity Summary Styling
+ * Beautiful dashboard with calorie tracking and health metrics
+ */
+
+.activity-summary {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%);
+    border-radius: 20px;
+    padding: 24px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.1);
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-title h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #d946a6;
+    margin: 0;
+}
+
+.cycle-phase {
+    background: rgba(255, 182, 193, 0.3);
+    color: #d946a6;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.status-icon {
+    font-size: 18px;
+}
+
+.status-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d946a6;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metric-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(255, 105, 180, 0.15);
+    border-color: rgba(255, 182, 193, 0.4);
+}
+
+.metric-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.metric-card.consumed .metric-icon {
+    background: rgba(255, 165, 0, 0.15);
+    color: #ffa500;
+}
+
+.metric-card.burned .metric-icon {
+    background: rgba(255, 99, 71, 0.15);
+    color: #ff6347;
+}
+
+.metric-card.net .metric-icon {
+    background: rgba(255, 105, 180, 0.15);
+    color: #ff69b4;
+}
+
+.metric-card.target .metric-icon {
+    background: rgba(76, 175, 80, 0.15);
+    color: #4caf50;
+}
+
+.metric-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.metric-label {
+    font-size: 11px;
+    color: #999;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.metric-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+.metric-unit {
+    font-size: 10px;
+    color: #ccc;
+    margin: 0;
+}
+
+/* Progress Section */
+.progress-section {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+}
+
+.percentage {
+    color: #d946a6;
+}
+
+.progress-bar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-bar-background {
+    position: relative;
+    background: rgba(255, 240, 245, 0.6);
+    border-radius: 10px;
+    height: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+}
+
+.target-line {
+    position: absolute;
+    width: 2px;
+    height: 100%;
+    background: #d946a6;
+    opacity: 0.5;
+    z-index: 2;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff69b4 0%, #ff1493 100%);
+    border-radius: 10px;
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar-fill.over {
+    background: linear-gradient(90deg, #ffa500 0%, #ff6347 100%);
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #999;
+    font-weight: 500;
+}
+
+.over-target {
+    display: inline-block;
+    background: rgba(255, 99, 71, 0.2);
+    color: #ff6347;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Status Message */
+.status-message {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    border: 1px solid;
+}
+
+.status-message.on-track {
+    background: rgba(76, 175, 80, 0.1);
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+.status-message.on-track .message-icon {
+    color: #4caf50;
+}
+
+.status-message.over-target {
+    background: rgba(255, 99, 71, 0.1);
+    border-color: rgba(255, 99, 71, 0.3);
+}
+
+.status-message.over-target .message-icon {
+    color: #ff6347;
+}
+
+.status-message.under-target {
+    background: rgba(255, 165, 0, 0.1);
+    border-color: rgba(255, 165, 0, 0.3);
+}
+
+.status-message.under-target .message-icon {
+    color: #ffa500;
+}
+
+.status-message.well-under {
+    background: rgba(255, 193, 7, 0.1);
+    border-color: rgba(255, 193, 7, 0.3);
+}
+
+.status-message.well-under .message-icon {
+    color: #ffc107;
+}
+
+.message-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.message-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.recommendation {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+/* Balance Details */
+.balance-details {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.4) 0%, rgba(240, 248, 255, 0.4) 100%);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+    font-size: 13px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #666;
+    font-weight: 500;
+}
+
+.detail-value {
+    font-weight: 700;
+    color: #d946a6;
+}
+
+.detail-value.over {
+    color: #ff6347;
+}
+
+.detail-value.under {
+    color: #4caf50;
+}
+
+.detail-value.surplus {
+    color: #ff6347;
+}
+
+.detail-value.deficit {
+    color: #4caf50;
+}
+
+/* Tips Section */
+.tips-section {
+    background: linear-gradient(135deg, rgba(200, 200, 255, 0.1) 0%, rgba(100, 200, 255, 0.1) 100%);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid rgba(100, 200, 255, 0.2);
+}
+
+.tips-section h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.tips-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tips-list li {
+    font-size: 12px;
+    color: #666;
+    padding: 6px 0;
+    line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .activity-summary {
+        padding: 16px;
+    }
+
+    .summary-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .metric-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .status-badge {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-labels {
+        font-size: 9px;
+    }
+}

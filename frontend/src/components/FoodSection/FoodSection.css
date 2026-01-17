@@ -1,0 +1,599 @@
+/**
+ * FoodSection Styling
+ * Beautiful, women-friendly design with smooth animations
+ */
+
+.food-section {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%);
+    border-radius: 20px;
+    padding: 24px;
+    margin: 20px 0;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.1);
+}
+
+.food-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.food-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #d946a6;
+    margin: 0;
+}
+
+.calorie-badge {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+}
+
+/* Calorie Progress Bar */
+.calorie-progress {
+    margin-bottom: 24px;
+}
+
+.progress-bar-container {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    height: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff69b4 0%, #ff1493 100%);
+    border-radius: 12px;
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.4);
+}
+
+.progress-bar.over {
+    background: linear-gradient(90deg, #ffa500 0%, #ff6347 100%);
+    box-shadow: 0 0 10px rgba(255, 99, 71, 0.4);
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+.progress-text .warning {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ff6347;
+    font-weight: 600;
+}
+
+/* Input Method Selector */
+.input-method-selector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+}
+
+.method-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.method-button:hover {
+    background: rgba(255, 182, 193, 0.1);
+    color: #d946a6;
+}
+
+.method-button.active {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+    border-color: #ff1493;
+}
+
+/* Input Method Panels */
+.input-method-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Search Input */
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 240, 245, 0.5);
+    border: 2px solid rgba(255, 182, 193, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+}
+
+.search-input-wrapper:focus-within {
+    border-color: #ff69b4;
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1);
+}
+
+.search-icon {
+    color: #d946a6;
+    flex-shrink: 0;
+}
+
+.search-input-wrapper input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+}
+
+.search-input-wrapper input::placeholder {
+    color: #ccc;
+}
+
+.search-input-wrapper .spinner {
+    color: #ff69b4;
+    animation: spin 1s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error Message */
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffe6e6;
+    border: 1px solid #ffb3b3;
+    color: #d9534f;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.error-message svg {
+    flex-shrink: 0;
+}
+
+/* Search Result Card */
+.search-result-card {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.6) 0%, rgba(240, 248, 255, 0.6) 100%);
+    border: 1px solid rgba(255, 182, 193, 0.4);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 16px;
+    animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.result-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 6px 0;
+}
+
+.category-badge {
+    display: inline-block;
+    background: rgba(255, 182, 193, 0.4);
+    color: #d946a6;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.portion-text {
+    font-size: 12px;
+    color: #999;
+    margin: 6px 0 0 0;
+}
+
+.result-calories {
+    text-align: center;
+}
+
+.calorie-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ff69b4;
+}
+
+.calorie-label {
+    font-size: 12px;
+    color: #999;
+    font-weight: 500;
+}
+
+.result-macros {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 182, 193, 0.2);
+    border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+}
+
+.macro {
+    flex: 1;
+    font-size: 12px;
+    color: #666;
+}
+
+.macro strong {
+    color: #d946a6;
+    font-weight: 600;
+}
+
+.add-result-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-top: 12px;
+}
+
+.add-result-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 105, 180, 0.3);
+}
+
+.add-result-button:active {
+    transform: translateY(0);
+}
+
+/* Manual Form */
+.manual-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 8px;
+    font-size: 13px;
+    background: rgba(255, 240, 245, 0.3);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff69b4;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1);
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.add-manual-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-top: 8px;
+}
+
+.add-manual-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 105, 180, 0.3);
+}
+
+.add-manual-button:active {
+    transform: translateY(0);
+}
+
+/* Food Entries List */
+.food-entries {
+    margin-bottom: 20px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.empty-state svg {
+    color: rgba(255, 105, 180, 0.3);
+    margin-bottom: 16px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.food-entry-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: slideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.food-entry-card:hover {
+    border-color: rgba(255, 182, 193, 0.4);
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.1);
+}
+
+.entry-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    gap: 16px;
+}
+
+.entry-info h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 4px 0;
+}
+
+.entry-category {
+    display: inline-block;
+    background: rgba(255, 182, 193, 0.3);
+    color: #d946a6;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.entry-portion {
+    font-size: 12px;
+    color: #999;
+    margin: 4px 0 0 0;
+}
+
+.entry-calories {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.calories-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff69b4;
+}
+
+.calories-unit {
+    font-size: 11px;
+    color: #999;
+    font-weight: 500;
+}
+
+.entry-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: 12px;
+}
+
+.edit-btn,
+.delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 240, 245, 0.5);
+    color: #d946a6;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.edit-btn:hover {
+    background: rgba(255, 182, 193, 0.3);
+    transform: scale(1.05);
+}
+
+.delete-btn:hover {
+    background: rgba(255, 99, 71, 0.2);
+    color: #ff6347;
+}
+
+.delete-btn:active {
+    transform: scale(0.95);
+}
+
+/* Calorie Summary */
+.calorie-summary {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.6) 0%, rgba(240, 248, 255, 0.6) 100%);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 182, 193, 0.2);
+}
+
+.summary-row:last-of-type {
+    border-bottom: none;
+}
+
+.summary-row strong {
+    color: #d946a6;
+    font-weight: 700;
+}
+
+.summary-row.over strong {
+    color: #ff6347;
+}
+
+.summary-row.under strong {
+    color: #4caf50;
+}
+
+.summary-message {
+    font-size: 12px;
+    color: #666;
+    margin: 12px 0 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 182, 193, 0.2);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .food-section {
+        padding: 16px;
+    }
+
+    .food-header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .input-method-selector {
+        gap: 8px;
+    }
+
+    .method-button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .method-button svg {
+        display: none;
+    }
+
+    .entry-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .entry-calories {
+        align-items: flex-start;
+    }
+
+    .result-header {
+        flex-direction: column;
+    }
+
+    .result-macros {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

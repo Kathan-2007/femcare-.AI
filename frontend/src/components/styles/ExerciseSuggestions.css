@@ -1,0 +1,451 @@
+/* Exercise Suggestions Styles - Soft, Women-Friendly Design */
+
+.exercise-suggestions-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Supportive Message */
+.supportive-message {
+    background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 100%);
+    border: 2px solid rgba(200, 150, 200, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(200, 150, 200, 0.1);
+}
+
+.message-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.message-text {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #6b4c6b;
+    line-height: 1.6;
+}
+
+/* Calorie Balance Alerts */
+.balance-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.balance-alert h4 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.balance-alert p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.balance-alert svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.balance-alert.over-eating {
+    background: rgba(255, 165, 0, 0.1);
+    border: 1px solid rgba(255, 165, 0, 0.3);
+    color: #b8860b;
+}
+
+.balance-alert.over-eating svg {
+    color: #ffa500;
+}
+
+.balance-alert.under-eating {
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    color: #2d5016;
+}
+
+.balance-alert.under-eating svg {
+    color: #4caf50;
+}
+
+/* Energy Warning */
+.energy-warning {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 2px solid #3b82f6;
+    border-radius: 12px;
+    padding: 16px;
+    color: #1e3a8a;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.energy-warning svg {
+    flex-shrink: 0;
+    color: #3b82f6;
+}
+
+/* Exercises Section */
+.exercises-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.exercises-header {
+    margin-bottom: 8px;
+}
+
+.exercises-header h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #6b4c6b;
+    font-weight: 600;
+}
+
+.exercises-subtitle {
+    margin: 0;
+    color: #9b7a9b;
+    font-size: 13px;
+}
+
+/* Exercise Grid */
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.exercise-card {
+    background: linear-gradient(135deg, #fff5f7 0%, #f0e6f6 100%);
+    border: 2px solid rgba(200, 150, 200, 0.2);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.exercise-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff69b4, #ff1493);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.exercise-card:hover {
+    border-color: #d8a5d8;
+    box-shadow: 0 8px 20px rgba(200, 150, 200, 0.15);
+    transform: translateY(-4px);
+}
+
+.exercise-card:hover::before {
+    opacity: 1;
+}
+
+/* Intensity indicators */
+.exercise-card.intensity-light {
+    border-color: rgba(100, 200, 100, 0.3);
+}
+
+.exercise-card.intensity-light:hover {
+    border-color: #4caf50;
+    background: linear-gradient(135deg, rgba(100, 200, 100, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+}
+
+.exercise-card.intensity-moderate {
+    border-color: rgba(255, 165, 0, 0.3);
+}
+
+.exercise-card.intensity-moderate:hover {
+    border-color: #ffa500;
+    background: linear-gradient(135deg, rgba(255, 165, 0, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%);
+}
+
+.exercise-card.intensity-intense {
+    border-color: rgba(255, 99, 71, 0.3);
+}
+
+.exercise-card.intensity-intense:hover {
+    border-color: #ff6347;
+    background: linear-gradient(135deg, rgba(255, 99, 71, 0.1) 0%, rgba(255, 69, 0, 0.05) 100%);
+}
+
+/* Cycle-specific card colors */
+.exercise-card.phase-menstrual {
+    background: linear-gradient(135deg, #fee2e2 0%, #f3e8ff 100%);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.exercise-card.phase-ovulation {
+    background: linear-gradient(135deg, #fef3c7 0%, #fecaca 100%);
+    border-color: rgba(251, 146, 60, 0.2);
+}
+
+.exercise-card.phase-follicular-late {
+    background: linear-gradient(135deg, #ecfdf5 0%, #dbeafe 100%);
+    border-color: rgba(34, 197, 94, 0.2);
+}
+
+.exercise-card.phase-luteal-late {
+    background: linear-gradient(135deg, #faf5ff 0%, #e0e7ff 100%);
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+.exercise-number {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #d8a5d8 0%, #e8b8e8 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 4px 12px rgba(200, 150, 200, 0.2);
+}
+
+.exercise-emoji {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.exercise-name {
+    margin: 12px 0 6px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b4c6b;
+}
+
+.exercise-description {
+    margin: 0 0 12px 0;
+    font-size: 12px;
+    color: #9b7a9b;
+    line-height: 1.5;
+}
+
+.exercise-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #6b4c6b;
+    font-weight: 500;
+}
+
+.stat svg {
+    color: #d8a5d8;
+}
+
+.exercise-tip {
+    font-size: 11px;
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+    padding: 8px;
+    border-radius: 6px;
+    margin-top: 8px;
+    border-left: 3px solid #3b82f6;
+}
+
+/* Best For Tags */
+.exercise-best-for {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255, 182, 193, 0.3);
+    color: #d946a6;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Exercise Summary */
+.exercise-summary {
+    background: linear-gradient(135deg, rgba(255, 240, 245, 0.6) 0%, rgba(240, 248, 255, 0.6) 100%);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.summary-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #d8a5d8;
+}
+
+.summary-item.highlight-positive .summary-value {
+    color: #ff69b4;
+}
+
+.summary-item.highlight-neutral .summary-value {
+    color: #4caf50;
+}
+}
+
+/* Exercise Summary */
+.exercise-summary {
+    background: rgba(200, 150, 200, 0.05);
+    border: 2px solid rgba(200, 150, 200, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.summary-item.highlight {
+    background: linear-gradient(135deg, #fff5f7 0%, #f0e6f6 100%);
+    padding: 12px;
+    border-radius: 8px;
+    grid-column: 1 / -1;
+}
+
+.summary-label {
+    font-size: 13px;
+    color: #9b7a9b;
+    font-weight: 500;
+}
+
+.summary-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #6b4c6b;
+}
+
+/* Cycle Tips */
+.cycle-tips {
+    background: linear-gradient(135deg, #fef3c7 0%, #fecaca 100%);
+    border: 2px solid rgba(251, 146, 60, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.cycle-tips h4 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #7c2d12;
+    font-weight: 600;
+}
+
+.tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tip-item {
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border-left: 3px solid #ea580c;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #7c2d12;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .exercises-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .exercise-card {
+        padding: 12px;
+    }
+
+    .exercise-emoji {
+        font-size: 28px;
+    }
+
+    .exercise-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-item.highlight {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .exercises-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .energy-warning {
+        font-size: 13px;
+        padding: 12px;
+    }
+
+    .exercises-header h3 {
+        font-size: 16px;
+    }
+
+    .cycle-tips {
+        padding: 16px;
+    }
+}
